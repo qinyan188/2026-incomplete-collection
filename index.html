@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>♡ 2026 不完全收录</title>
+<title>♡</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f5ebd6'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23b5522b'%3E%E2%99%A1%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
 <style>
@@ -227,7 +227,6 @@ body[data-view="book"] #view-book{display:block}
 <body data-theme="paper" data-view="book">
 
 <header class="topbar">
-  <div class="brand"><span class="h">♡</span><span id="brand-text">2026 不完全收录</span></div>
   <nav class="tabs" id="tabs">
     <button data-tab="workbench" type="button">收录台</button>
     <button data-tab="book" type="button">成册预览</button>
@@ -631,8 +630,7 @@ function renderBook(){
   var total = items.length;
 
   var h = '<header class="cover">' +
-    '<div class="cover-kicker">A YEAR IN PAGES · ' + year + '</div>' +
-    '<h1 class="cover-title"><span class="heart">♡</span><span class="yt">' + year + '</span><span class="ct">不完全收录</span></h1>';
+    '<div class="cover-kicker">A YEAR IN PAGES · ' + year + '</div>';
 
   if(!total){
     h += '<p class="cover-intro">这里还空着。<br>去收录台，把这一年的作品贴进来吧。</p>' +
@@ -732,9 +730,7 @@ function setView(v){
   if(v === 'workbench') renderList();
 }
 function updateBrand(){
-  var t = '♡ ' + state.meta.year + ' 不完全收录';
-  document.title = t;
-  $('#brand-text').textContent = state.meta.year + ' 不完全收录';
+  document.title = '♡';
 }
 
 /* =========================================================
@@ -1019,21 +1015,7 @@ function buildPosterCanvas(){
   ctx.fillStyle = pal.sub;
   ctx.font = F(600, 26, 'latin');
   ctx.fillText('A YEAR IN PAGES · ' + year, MX, y);
-  y += 96;
-
-  ctx.fillStyle = pal.accent;
-  ctx.font = F(400, 96, 'serif');
-  ctx.fillText('♡', MX, y + 44);
-  y += 96;
-
-  ctx.fillStyle = pal.ink;
-  ctx.font = F(700, 210, 'latin');
-  ctx.fillText(String(year), MX - 6, y + 168);
-  y += 190;
-
-  ctx.font = F(900, 122, 'serif');
-  ctx.fillText('不完全收录', MX, y + 118);
-  y += 168;
+  y += 84;
 
   if(state.meta.intro){
     ctx.font = F(400, 31, 'serif');
@@ -1166,8 +1148,6 @@ function buildPosterCanvas(){
   ctx.fillText('未完待续', W / 2, y + 152);
   ctx.fillStyle = pal.sub; ctx.font = F(400, 28, 'serif');
   ctx.fillText((year + 1) + '，也要继续把日子收进册子里。', W / 2, y + 214);
-  ctx.fillStyle = pal.sub; ctx.font = F(500, 22, 'sans');
-  ctx.fillText('♡ ' + year + ' 不完全收录', W / 2, y + 272);
   y += 330;
 
   var outH = Math.min(HMAX, Math.ceil(y));
@@ -1222,51 +1202,32 @@ function makeTimeline(){
     ctx.fillText('A Y E A R   I N   P A G E S   ·   ' + year, W / 2, 300);
     ctx.restore();
 
-    // heart
-    var p1 = easeOutCubic(seg(t, 0.25, 0.9));
-    ctx.save(); ctx.globalAlpha = p1; ctx.fillStyle = pal.accent;
-    ctx.font = F(400, 150, 'serif');
-    ctx.fillText('♡', W / 2, 520 + (1 - p1) * 30);
-    ctx.restore();
-
-    // year
-    var p2 = easeOutCubic(seg(t, 0.55, 0.9));
-    ctx.save(); ctx.globalAlpha = p2; ctx.fillStyle = pal.ink;
-    ctx.font = F(700, 260, 'latin');
-    ctx.fillText(String(year), W / 2, 790 + (1 - p2) * 56);
-    ctx.restore();
-
-    // 不完全收录
-    var p3 = easeOutCubic(seg(t, 0.95, 0.9));
-    ctx.save(); ctx.globalAlpha = p3; ctx.fillStyle = pal.ink;
-    ctx.font = F(900, 104, 'serif');
-    ctx.fillText('不完全收录', W / 2, 950 + (1 - p3) * 44);
-    ctx.restore();
-
     // 细线
-    var p4 = easeOutCubic(seg(t, 1.4, 0.8));
+    var p4 = easeOutCubic(seg(t, 0.5, 0.8));
     ctx.save(); ctx.globalAlpha = 0.5; ctx.fillStyle = pal.ink;
     var lw = 200 * p4;
-    ctx.fillRect(W / 2 - lw, 1004, lw * 2, 2);
+    ctx.fillRect(W / 2 - lw, 372, lw * 2, 2);
     ctx.restore();
 
     // 卷首语
     if(state.meta.intro){
-      var p5 = easeOutCubic(seg(t, 1.65, 0.9));
+      var p5 = easeOutCubic(seg(t, 0.75, 0.9));
       ctx.save(); ctx.globalAlpha = p5; ctx.fillStyle = pal.sub;
       ctx.font = F(400, 34, 'serif'); ctx.textAlign = 'center';
       var lines = wrapLines(ctx, state.meta.intro, 760);
-      for(var i = 0; i < Math.min(lines.length, 4); i++){
-        ctx.fillText(lines[i], W / 2, 1090 + i * 62 + (1 - p5) * 16);
+      var lns = Math.min(lines.length, 4);
+      var y0 = 760 - (lns - 1) * 31;
+      for(var i = 0; i < lns; i++){
+        ctx.fillText(lines[i], W / 2, y0 + i * 62 + (1 - p5) * 16);
       }
       ctx.restore();
     }
     // 署名
     if(state.meta.owner){
-      var p6 = easeOutCubic(seg(t, 2.45, 0.8));
+      var p6 = easeOutCubic(seg(t, 1.6, 0.8));
       ctx.save(); ctx.globalAlpha = p6; ctx.fillStyle = pal.sub;
       ctx.font = F(500, 30, 'serif');
-      ctx.fillText('—— ' + state.meta.owner, W / 2, 1390);
+      ctx.fillText('—— ' + state.meta.owner, W / 2, 1120);
       ctx.restore();
     }
     // 底部小字
@@ -1440,12 +1401,6 @@ function makeTimeline(){
     ctx.font = F(400, 40, 'serif');
     ctx.fillText((year + 1) + '，也要继续把日子', W / 2, 1010);
     ctx.fillText('收进册子里。', W / 2, 1074);
-    ctx.restore();
-
-    var p4 = easeOutCubic(seg(te, 1.6, 0.8));
-    ctx.save(); ctx.globalAlpha = p4; ctx.fillStyle = pal.accent;
-    ctx.font = F(600, 34, 'latin');
-    ctx.fillText('♡  ' + year + '  不完全收录', W / 2, 1280);
     ctx.restore();
   }
 
