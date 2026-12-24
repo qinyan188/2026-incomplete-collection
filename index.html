@@ -245,24 +245,18 @@ body[data-view="book"] #view-book{display:block}
 
     <div class="card">
       <h2>① 收录信息</h2>
-      <p class="sub">会出现在册子的封面与卷尾</p>
       <div class="meta-grid">
         <div class="field"><label>年份</label><input id="m-year" type="number" min="2000" max="2100"></div>
-        <div class="field"><label>收录人 / 署名</label><input id="m-owner" placeholder="你的名字"></div>
-        <div class="field full"><label>卷首语</label><textarea id="m-intro" rows="2" placeholder="写一句话放在封面"></textarea></div>
+        <div class="field"><label>收录人 / 署名</label><input id="m-owner"></div>
+        <div class="field full"><label>卷首语</label><textarea id="m-intro" rows="2"></textarea></div>
       </div>
     </div>
 
     <div class="card">
       <h2>② 批量粘贴作品</h2>
-      <p class="sub">一行一件作品，格式随意 —— 能认出链接、日期、标题、类型就行</p>
-      <textarea id="bulk-input" spellcheck="false" placeholder="例如：&#10;2026-03-05  《春天的排练》  https://music.163.com/song?id=xxxx&#10;窗边 | https://www.xiaohongshu.com/explore/xxxx | 2026.06.18 | 插画&#10;https://mp.weixin.qq.com/s/xxxx"></textarea>
-      <div class="hint" style="margin-top:10px">
-        支持：<code>标题 | 链接 | 日期 | 类型 | 说明</code> 或 <code>2026.3.5 标题 链接</code> 或 <code>直接粘链接</code>。没写日期时会尝试从链接识别发布时间；实在认不出会放进「日期待补」，点日期框补一下就会自动归位。
-      </div>
+      <textarea id="bulk-input" spellcheck="false" placeholder="标题 | 链接 | 日期 | 类型 | 说明（一行一件，字段可省略）"></textarea>
       <div class="bulk-foot">
         <button class="btn primary" id="btn-bulk" type="button">识别并收录 →</button>
-        <button class="btn ghost small" id="btn-bulk-sample" type="button">填入示例文本</button>
         <div class="progress" id="bulk-progress"><i></i></div>
         <span class="hint" id="bulk-status"></span>
       </div>
@@ -344,7 +338,6 @@ var THEME_COLORS = {
 ========================================================= */
 var STORE = 'incomplete-collection-v1';
 var state = null;
-var firstRun = false;
 var searchQuery = '';
 var sortDir = 'asc';
 
@@ -353,7 +346,7 @@ function defaultState(){
     meta: {
       year: 2026,
       owner: '',
-      intro: '这一年，写了一些歌，画了几张画，也丢了不少没做完的草稿。\n把还在的、还想留住的，都收进这本册子里。'
+      intro: ''
     },
     theme: 'paper',
     items: []
@@ -378,40 +371,6 @@ function loadState(){
 function save(){
   try{ localStorage.setItem(STORE, JSON.stringify(state)); }
   catch(e){ toast('本地存储已满：删掉几张大图或导出备份后重试'); }
-}
-
-/* ---- 示例数据 ---- */
-function svgCover(c1, c2, label){
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">' +
-    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/>' +
-    '</linearGradient></defs>' +
-    '<rect width="800" height="600" fill="url(#g)"/>' +
-    '<circle cx="600" cy="130" r="120" fill="rgba(255,255,255,.22)"/>' +
-    '<circle cx="110" cy="560" r="170" fill="rgba(255,255,255,.12)"/>' +
-    '<text x="64" y="520" font-size="86" font-family="Georgia, serif" fill="rgba(255,255,255,.95)">' + label + '</text>' +
-    '</svg>';
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-function sampleItems(year){
-  function s(m,d){ return year + '-' + pad2(m) + '-' + pad2(d); }
-  var base = Date.now();
-  function it(o){ o.when = base + Math.random() * 1000; return o; }
-  return [
-    it({id:uid(), title:'一月的信（demo）', type:'音乐', date:s(1,12), desc:'在出租屋录的第一版，吉他还弹错了两处 —— 但那个错音挺好听的。', url:'', cover:svgCover('#c8553d','#7a3b2e','Jan')}),
-    it({id:uid(), title:'雪落下来之前', type:'音乐', date:s(2,4), desc:'写给冬天的一首小调，副歌只用了三个和弦。', url:'', cover:''}),
-    it({id:uid(), title:'给春天的排练', type:'音乐', date:s(2,20), desc:'和乐队排练了七次，最后还是只留了 demo。', url:'', cover:svgCover('#e07a5f','#b5522b','Feb')}),
-    it({id:uid(), title:'窗边', type:'插画', date:s(3,18), desc:'下午四点的光，落在窗台的杯子上，停留了大概十秒钟。', url:'', cover:svgCover('#7ea8b5','#3d6b7a','03')}),
-    it({id:uid(), title:'把日子过成押韵的', type:'文章', date:s(4,9), desc:'写了很久的一篇专栏：押韵不是为了好听，是为了让日子好记。', url:'', cover:''}),
-    it({id:uid(), title:'五月的水果店', type:'摄影', date:s(5,22), desc:'楼下的水果摊，老板把西瓜摆成了金字塔。', url:'', cover:svgCover('#e3a857','#c46a2b','May')}),
-    it({id:uid(), title:'夏至（demo）', type:'音乐', date:s(6,30), desc:'一年里最长的一天，写完了最短的一首歌。', url:'', cover:''}),
-    it({id:uid(), title:'给外婆的一封信', type:'文章', date:s(7,19), desc:'她看不懂公众号，所以这篇没有发出去。', url:'', cover:''}),
-    it({id:uid(), title:'海边捡到的贝壳', type:'插画', date:s(8,15), desc:'贝壳的纹路像指纹，每一条都不重复。', url:'', cover:svgCover('#9bc4c7','#4e8a8f','Aug')}),
-    it({id:uid(), title:'做一首歌的全过程', type:'视频', date:s(9,8), desc:'从一句哼唱到成品，一共录了 47 个版本，剪成 4 分钟。', url:'', cover:''}),
-    it({id:uid(), title:'旧巷口的猫', type:'摄影', date:s(10,21), desc:'它每天下午三点都在同一个台阶上打盹。', url:'', cover:svgCover('#c9a27e','#7a5a44','Oct')}),
-    it({id:uid(), title:'十一月，慢下来', type:'文章', date:s(11,11), desc:'这一年学会了少做一点、做慢一点。', url:'', cover:''}),
-    it({id:uid(), title:'2026 不完全收录', type:'设计', date:s(12,20), desc:'把这一年还在的东西装订成册，留给明年的自己。', url:'', cover:svgCover('#b5522b','#3a2a1a','♡')})
-  ];
 }
 
 /* =========================================================
@@ -1652,17 +1611,6 @@ function bindEvents(){
 
   // 批量收录
   $('#btn-bulk').addEventListener('click', bulkImport);
-  $('#btn-bulk-sample').addEventListener('click', function(){
-    $('#bulk-input').value = [
-      '2026-03-05  《春天的排练》 音乐 https://music.163.com/song?id=1900000001',
-      '窗边 | https://www.xiaohongshu.com/explore/65f0a1b2c3d4e5f6a7b8c9d0 | 2026.06.18 | 插画 | 下午四点的光落在杯子上',
-      'https://mp.weixin.qq.com/s/abcdefghijklmn',
-      '一月的信 demo | | 2026.01.12 | 音乐',
-      '把日子过成押韵的 文章 | | 2026-04-09'
-    ].join('\n');
-    $('#bulk-input').focus();
-    toast('已填入示例文本，点「识别并收录」试试');
-  });
 
   // 列表：改日期 / 编辑 / 删除
   $('#list-root').addEventListener('change', function(e){
@@ -1740,8 +1688,6 @@ function init(){
   state = loadState();
   if(!state){
     state = defaultState();
-    state.items = sampleItems(state.meta.year);
-    firstRun = true;
   }
   renderThemeDots();
   applyTheme(state.theme);
@@ -1752,9 +1698,6 @@ function init(){
   renderBook();
   setView('book');
   save();
-  if(firstRun){
-    setTimeout(function(){ toast('已载入示例作品 · 点右上「收录台」粘贴你自己的这一年'); }, 700);
-  }
 }
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
