@@ -53,11 +53,8 @@ a{color:inherit}
   background:var(--paper); background:color-mix(in srgb, var(--paper) 80%, transparent);
   border-bottom:1px solid var(--line);
 }
-.brand{display:flex; align-items:center; gap:8px; font-family:var(--font-serif); font-weight:700; font-size:16px; letter-spacing:.03em; white-space:nowrap}
-.brand .h{color:var(--accent); font-size:21px; line-height:1; font-weight:400}
-.tabs{display:flex; gap:2px; margin:0 auto; background:var(--soft); padding:4px; border-radius:999px}
-.tabs button{border:0; background:transparent; color:var(--muted); padding:7px 20px; border-radius:999px; font-family:var(--font-serif); font-size:14.5px; cursor:pointer; transition:.25s; white-space:nowrap}
-.tabs button.on{background:var(--ink); color:var(--paper)}
+.brand{display:flex; align-items:center; gap:8px; font-family:var(--font-serif); font-weight:700; font-size:16.5px; letter-spacing:.1em; white-space:nowrap}
+.brand .h{color:var(--accent); font-size:21px; line-height:1; font-weight:400; letter-spacing:0}
 .theme-dots{display:flex; gap:8px; align-items:center; margin-left:auto}
 .theme-dots button{width:22px; height:22px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; box-shadow:inset 0 0 0 1px var(--line); transition:.2s}
 .theme-dots button.on{border-color:var(--ink)}
@@ -76,10 +73,15 @@ a{color:inherit}
 .icon-btn.danger:hover{color:#c0392b; border-color:#c0392b}
 .icon-btn:disabled{opacity:.5; cursor:default}
 
-/* ============ 视图切换 ============ */
-.view{display:none}
-body[data-view="workbench"] #view-workbench{display:block}
-body[data-view="book"] #view-book{display:block}
+/* ============ 收录台浮层（由右下角「＋」打开） ============ */
+.sheet{position:fixed; inset:0; z-index:50; display:none; background:var(--paper); overflow-y:auto; -webkit-overflow-scrolling:touch}
+.sheet.open{display:block}
+body.sheet-open{overflow:hidden}
+.sheet-bar{position:sticky; top:0; z-index:6; display:flex; align-items:center; gap:14px; padding:11px 24px; border-bottom:1px solid var(--line); background:var(--paper); background:color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px)}
+.sheet-bar .sh-t{display:flex; align-items:baseline; gap:10px; min-width:0}
+.sheet-bar .sh-t b{font-family:var(--font-serif); font-size:19px; font-weight:900; letter-spacing:.08em; white-space:nowrap}
+.sheet-bar .sh-t small{color:var(--muted); font-size:12px; letter-spacing:.06em; white-space:nowrap}
+.sheet-bar .sh-x{margin-left:auto; flex:0 0 auto}
 
 /* ============ 收录台 ============ */
 .wrap{max-width:1040px; margin:0 auto; padding:42px 24px 120px}
@@ -108,7 +110,8 @@ body[data-view="book"] #view-book{display:block}
 .list-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px}
 .list-head .count{font-family:var(--font-serif); font-weight:700; font-size:17px; margin-right:4px}
 .list-search{flex:1; min-width:130px; display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:6px 14px}
-.list-search span{font-size:12px; color:var(--muted); letter-spacing:.1em}
+.list-search span{font-size:12px; color:var(--muted); letter-spacing:.1em; white-space:nowrap; flex:0 0 auto}
+.list-search input{min-width:0}
 .list-search input{border:0; background:transparent; outline:none; color:var(--ink); font-size:13.5px; width:100%; font-family:var(--font-serif)}
 .mgroup{margin:24px 0 4px}
 .mgroup-head{display:flex; align-items:baseline; gap:10px; border-bottom:1px solid var(--line); padding-bottom:7px; margin-bottom:2px}
@@ -147,7 +150,7 @@ body[data-view="book"] #view-book{display:block}
 .stat span{font-size:11.5px; letter-spacing:.22em; color:var(--muted)}
 .months-map{display:grid; grid-template-columns:repeat(12,1fr); gap:8px; align-items:end; height:112px; margin:0 0 40px}
 .mbar{display:flex; flex-direction:column; align-items:center; gap:6px; justify-content:flex-end; height:100%; cursor:pointer; background:none; border:0; padding:0; color:var(--muted); font-family:var(--font-latin); font-size:12px}
-.mbar i{display:block; width:100%; max-width:26px; background:var(--accent); border-radius:3px 3px 0 0; min-height:3px; opacity:.85; transition:opacity .2s}
+.mbar i{display:block; width:100%; max-width:56px; background:var(--accent); border-radius:3px 3px 0 0; min-height:3px; opacity:.85; transition:opacity .2s}
 .mbar:hover i{opacity:1}
 .mbar.dim i{opacity:.15}
 .chapter{padding:34px 0 4px}
@@ -155,17 +158,37 @@ body[data-view="book"] #view-book{display:block}
 .ch-no{font-family:var(--font-latin); font-weight:600; font-size:50px; line-height:1; color:var(--accent)}
 .ch-name{font-family:var(--font-serif); font-weight:900; font-size:25px; margin:0; letter-spacing:.1em}
 .ch-count{margin-left:auto; font-size:11.5px; letter-spacing:.18em; color:var(--muted)}
+.ch-en{font-family:var(--font-latin); font-weight:500; font-style:italic; font-size:.6em; letter-spacing:.04em; color:var(--muted); margin-left:10px; white-space:nowrap}
+.mbar span{font-family:var(--font-serif); font-size:11px; letter-spacing:.02em; white-space:nowrap}
 .work{padding:0 0 44px; max-width:700px}
-.work:nth-child(even){margin-left:auto}
+.work--cover:nth-of-type(even){margin-left:auto}
 .w-cover{padding:10px; background:var(--card); border:1px solid var(--line); box-shadow:0 24px 44px -30px rgba(0,0,0,.4); margin-bottom:18px}
 .w-cover img{display:block; width:100%; height:auto; max-height:520px; object-fit:cover}
 .w-meta{display:flex; align-items:center; gap:12px; margin-bottom:8px; font-family:var(--font-latin); color:var(--muted); font-size:14.5px; letter-spacing:.04em}
 .w-no{color:var(--accent); font-weight:600}
-.w-type{font-family:var(--font-sans); font-size:10.5px; letter-spacing:.12em; color:var(--accent); border:1px solid currentColor; border-radius:999px; padding:0 9px}
+.w-type{font-family:var(--font-sans); font-size:10.5px; letter-spacing:.12em; color:var(--accent); border:1px solid currentColor; border-radius:999px; padding:1px 9px; white-space:nowrap}
 .w-title{font-family:var(--font-serif); font-weight:700; font-size:clamp(21px,3.2vw,29px); margin:0 0 10px; line-height:1.5; letter-spacing:.01em}
 .w-desc{font-family:var(--font-serif); font-size:15px; line-height:2; color:var(--muted); margin:0 0 12px; white-space:pre-line}
 .w-link{font-size:11.5px; color:var(--muted); text-decoration:none; letter-spacing:.04em}
 .w-link:hover{color:var(--accent)}
+
+/* ---- 无封面作品：像「岁月目录」那样，左方形编号块 + 右三行字 ---- */
+.work--plain{max-width:660px; margin-left:0}
+.link-body{display:grid; grid-template-columns:104px minmax(0,1fr); column-gap:18px; align-items:start; text-decoration:none; color:var(--ink); position:relative; z-index:1}
+.link-tile{position:relative; display:flex; align-items:center; justify-content:center; width:104px; height:104px; border:1px solid var(--ink); background:var(--card); color:var(--ink); transition:border-color .3s, background .3s, transform .3s}
+.link-tile__no{position:absolute; left:7px; top:6px; font-family:var(--font-latin); font-weight:600; font-size:12px; letter-spacing:.1em; line-height:1; color:var(--muted)}
+.link-tile__arrow{width:28px; height:28px; color:var(--ink); transition:color .3s, transform .35s}
+.link-tile__glyph{font-family:var(--font-serif); font-weight:600; font-size:25px; line-height:1; color:var(--ink); opacity:.82}
+.link-info{display:flex; flex-direction:column; min-width:0}
+.link-top{display:flex; align-items:center; gap:10px; min-height:22px; font-family:var(--font-latin); color:var(--muted); font-size:13.5px; letter-spacing:.04em}
+.link-top__meta{display:inline-flex; align-items:center; gap:9px; margin-left:auto; min-width:0}
+.link-domain{min-width:0; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:var(--font-latin); font-style:italic; font-size:14px; letter-spacing:.02em; color:var(--muted)}
+.link-date{font-family:var(--font-latin); font-size:13.5px; letter-spacing:.04em; color:var(--muted); white-space:nowrap}
+.link-title{margin:9px 0 7px; font-family:var(--font-serif); font-weight:700; font-size:clamp(19px,2.5vw,24px); line-height:1.5; letter-spacing:.02em; color:var(--ink); overflow-wrap:break-word; transition:color .3s}
+.link-desc{margin:0; font-family:var(--font-serif); font-size:14.5px; line-height:1.95; color:var(--muted); white-space:pre-line; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+a.link-body:hover .link-title{color:var(--accent)}
+a.link-body:hover .link-tile{border-color:var(--accent); transform:translateY(-2px)}
+a.link-body:hover .link-tile__arrow{color:var(--accent); transform:translate(2px,-2px)}
 .book-end{text-align:center; padding:84px 0 24px; border-top:1px solid var(--line); margin-top:36px}
 .book-end .h{font-size:38px; color:var(--accent); line-height:1}
 .book-end h3{font-family:var(--font-serif); font-size:25px; margin:14px 0 8px; letter-spacing:.16em}
@@ -173,9 +196,19 @@ body[data-view="book"] #view-book{display:block}
 .book-empty{padding:120px 20px; text-align:center}
 .book-empty h2{font-family:var(--font-serif); font-size:24px; margin:0 0 12px}
 .book-empty p{color:var(--muted); font-size:14px; line-height:2; margin:0 0 22px}
-.side-tools{position:fixed; right:24px; bottom:24px; z-index:30; display:flex; gap:8px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:8px 10px; box-shadow:0 20px 44px -24px rgba(0,0,0,.45)}
-.side-tools .icon-btn{border-color:transparent; padding:7px 14px}
+.side-tools{position:fixed; right:24px; bottom:24px; z-index:30; display:flex; gap:6px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 8px; box-shadow:0 20px 44px -24px rgba(0,0,0,.45)}
+.side-tools .icon-btn{border-color:transparent; padding:7px 13px}
 .side-tools .icon-btn:hover{background:var(--soft); border-color:transparent}
+.fab{width:44px; height:44px; margin-left:3px; padding:0 0 2px; border-radius:50%; border:0; background:var(--ink); color:var(--paper); font-family:var(--font-sans); font-size:24px; font-weight:300; line-height:1; display:grid; place-items:center; cursor:pointer; box-shadow:0 10px 22px -10px rgba(0,0,0,.5); transition:transform .3s, opacity .2s}
+.fab:hover{opacity:.88}
+.side-tools.open .fab{transform:rotate(45deg)}
+.plus-menu{position:absolute; right:0; bottom:calc(100% + 12px); display:none; flex-direction:column; gap:8px; width:250px}
+.side-tools.open .plus-menu{display:flex; animation:plusIn .22s ease both}
+@keyframes plusIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+.plus-item{display:block; width:100%; text-align:left; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; cursor:pointer; color:var(--ink); box-shadow:0 20px 40px -22px rgba(0,0,0,.42); transition:border-color .2s, transform .2s}
+.plus-item:hover{border-color:var(--accent); transform:translateY(-1px)}
+.plus-item b{display:block; font-family:var(--font-serif); font-size:15.5px; font-weight:700; letter-spacing:.03em}
+.plus-item small{display:block; margin-top:2px; font-size:11.5px; color:var(--muted); letter-spacing:.03em}
 
 /* ============ 弹窗 ============ */
 .mask{position:fixed; inset:0; z-index:60; background:rgba(18,14,8,.5); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:18px; overflow:auto}
@@ -200,13 +233,17 @@ body[data-view="book"] #view-book{display:block}
 
 @media (max-width:760px){
   .topbar{padding:10px 14px; gap:8px; flex-wrap:wrap; row-gap:8px}
-  .brand span.suffix{display:none}
-  .tabs button{padding:6px 14px; font-size:13.5px}
+  .brand{font-size:15.5px; letter-spacing:.08em}
   .theme-dots{gap:6px}
   .theme-dots button{width:19px; height:19px}
   /* iOS 输入聚焦不缩放：移动端输入控件一律 16px */
   .field input, .field textarea, .field select, #bulk-input, .list-search input, .r-date input{font-size:16px}
-  .wrap{padding:26px 16px 110px}
+  .sheet-bar{padding:10px 14px; gap:8px}
+  .sheet-bar .sh-t b{font-size:17px}
+  .sheet-bar .sh-t small{display:none}
+  .wrap{padding:22px 16px 110px}
+  .wb-head h1{font-size:27px; margin-bottom:8px}
+  .wb-head p{font-size:13.5px; margin-bottom:20px}
   .card{padding:18px 16px; border-radius:16px}
   .meta-grid{grid-template-columns:1fr}
   .row{grid-template-columns:56px 1fr; grid-template-areas:"cover main" "cover ops"; gap:6px 12px; align-items:start}
@@ -214,11 +251,23 @@ body[data-view="book"] #view-book{display:block}
   .r-cover{grid-area:cover; width:56px; height:48px}
   .r-main{grid-area:main}
   .r-ops{grid-area:ops; justify-content:flex-start}
-  .book{padding:0 18px 140px}
-  .work:nth-child(even){margin-left:0}
+  .book{padding:0 18px 150px}
+  .work--cover:nth-of-type(even){margin-left:0}
+  .link-body{grid-template-columns:78px minmax(0,1fr); column-gap:13px}
+  .link-tile{width:78px; height:78px}
+  .link-tile__arrow{width:22px; height:22px}
+  .link-tile__glyph{font-size:20px}
+  .link-tile__no{left:6px; top:5px; font-size:11px}
+  .link-domain{max-width:96px; font-size:13px}
+  .link-title{font-size:18px; margin:7px 0 5px}
+  .link-desc{font-size:13.5px; line-height:1.85}
   .stat b{font-size:46px}
-  .side-tools{right:10px; bottom:12px; padding:6px 8px; gap:2px}
-  .side-tools .icon-btn{padding:6px 10px; font-size:12px}
+  .mbar span{font-size:10px; letter-spacing:0}
+  .ch-en{font-size:.55em; margin-left:7px}
+  .side-tools{right:12px; bottom:14px; padding:6px 6px; gap:2px}
+  .side-tools .icon-btn{padding:6px 9px; font-size:12px}
+  .fab{width:40px; height:40px; font-size:22px}
+  .plus-menu{width:232px}
   .modal{padding:20px 16px}
   .modal .form-grid{grid-template-columns:1fr}
 }
@@ -227,19 +276,20 @@ body[data-view="book"] #view-book{display:block}
 <body data-theme="paper" data-view="book">
 
 <header class="topbar">
-  <nav class="tabs" id="tabs">
-    <button data-tab="workbench" type="button">收录台</button>
-    <button data-tab="book" type="button">成册预览</button>
-  </nav>
+  <div class="brand"><span class="h">♡</span><span id="brand-name">年末总结</span></div>
   <div class="theme-dots" id="theme-dots"></div>
 </header>
 
-<!-- ===== 视图：收录台 ===== -->
-<section class="view" id="view-workbench">
+<!-- ===== 收录台浮层（由右下角「＋」打开） ===== -->
+<section class="sheet" id="view-workbench" aria-label="收录台">
+  <div class="sheet-bar">
+    <div class="sh-t"><b>收录台</b><small>批量粘贴 · 管理作品</small></div>
+    <button class="btn small sh-x" data-tab="book" type="button">完成 · 去看册子</button>
+  </div>
   <div class="wrap">
     <div class="wb-head">
       <h1>把这一年的作品，收进一本册子</h1>
-      <p>把一年里做过的歌、写过的字、拍过的照片、画过的画 —— 标题、链接、日期整段贴进来。<br>链接会自动识别标题、封面与发布时间，按月份自动排好队，最后生成可以翻阅、也能导出<b>长图</b>和<b>竖版视频</b>的《不完全收录》。</p>
+      <p>把一年里做过的歌、写过的字、拍过的照片、画过的画 —— 标题、链接、日期整段贴进来。<br>链接会自动识别标题、封面与发布时间，按类型分好组、组内按时间倒序排好队，最后生成可以翻阅、也能导出<b>长图</b>和<b>竖版视频</b>的《年末总结》。</p>
     </div>
 
     <div class="card">
@@ -265,7 +315,7 @@ body[data-view="book"] #view-book{display:block}
       <div class="list-head">
         <span class="count" id="count-text">共 0 件</span>
         <label class="list-search"><span>搜索</span><input id="list-search" placeholder="标题 / 类型 / 说明"></label>
-        <button class="icon-btn" id="btn-sort" type="button">时间正序 ↑</button>
+        <button class="icon-btn" id="btn-sort" type="button">时间倒序 ↓</button>
         <button class="btn small" id="btn-add" type="button">＋ 手动添加</button>
       </div>
       <div id="list-root"></div>
@@ -282,13 +332,17 @@ body[data-view="book"] #view-book{display:block}
   </div>
 </section>
 
-<!-- ===== 视图：成册预览 ===== -->
-<section class="view" id="view-book">
+<!-- ===== 成册（一整页连续滚动，进站即见） ===== -->
+<section id="view-book">
   <div class="book" id="book-root"></div>
-  <div class="side-tools">
+  <div class="side-tools" id="side-tools">
+    <div class="plus-menu" id="plus-menu" role="menu">
+      <button class="plus-item" type="button" data-add-one role="menuitem"><b>＋ 添加一件作品</b><small>手动填标题、链接、日期和封面</small></button>
+      <button class="plus-item" type="button" data-tab="workbench" role="menuitem"><b>▤ 收录台</b><small>批量粘贴自动识别 · 管理全部作品</small></button>
+    </div>
     <button class="icon-btn" data-export="image" type="button">导出长图</button>
     <button class="icon-btn" data-export="video" type="button">导出视频</button>
-    <button class="icon-btn" data-tab="workbench" type="button">✎ 收录台</button>
+    <button class="fab" id="btn-plus" type="button" aria-label="添加作品或打开收录台" aria-haspopup="menu" aria-expanded="false">＋</button>
   </div>
 </section>
 
@@ -323,7 +377,7 @@ function toast(msg){
 }
 
 var TYPES = ['音乐','文章','插画','绘画','摄影','视频','设计','图文','手作','播客','其他'];
-var MONTHS = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+var TYPE_EN = {'音乐':'Music','文章':'Writing','插画':'Illustration','绘画':'Painting','摄影':'Photography','视频':'Video','设计':'Design','图文':'Posts','手作':'Handmade','播客':'Podcast','其他':'Misc'};
 
 var THEME_COLORS = {
   paper:{label:'素纸', bg1:'#fbf2df', bg2:'#eed8b3', ink:'#3a2a1a', sub:'#8a7355', accent:'#b5522b', card:'#fffbf2', line:'rgba(58,42,26,.22)', soft:'#eadcc0'},
@@ -338,7 +392,7 @@ var THEME_COLORS = {
 var STORE = 'incomplete-collection-v1';
 var state = null;
 var searchQuery = '';
-var sortDir = 'asc';
+var sortDir = 'desc';
 
 function defaultState(){
   return {
@@ -543,18 +597,34 @@ function buildItem(p, meta, year){
 /* =========================================================
    分组
 ========================================================= */
+// 按「类型」分组：类型顺序固定（同参考稿的类别顺序），组内按日期倒序（最新的在前）
 function groupItems(items){
-  var months = [];
-  for(var i = 0; i < 12; i++) months.push([]);
-  var undated = [];
+  var buckets = {}, undated = [];
   (items || []).forEach(function(it){
-    var m = it.date ? +it.date.slice(5,7) : 0;
-    if(m >= 1 && m <= 12) months[m-1].push(it);
-    else undated.push(it);
+    if(!it.date){ undated.push(it); return; }
+    var t = it.type || '其他';
+    (buckets[t] = buckets[t] || []).push(it);
   });
-  months.forEach(function(a){ a.sort(function(x,y){ return x.date < y.date ? -1 : (x.date > y.date ? 1 : 0); }); });
-  undated.sort(function(a,b){ return (a.when || 0) - (b.when || 0); });
-  return {months:months, undated:undated};
+  var order = TYPES.slice();
+  Object.keys(buckets).forEach(function(k){ if(order.indexOf(k) < 0) order.push(k); });
+  var groups = [];
+  order.forEach(function(t){
+    var arr = buckets[t];
+    if(!arr || !arr.length) return;
+    arr.sort(function(x,y){
+      if(x.date !== y.date) return x.date < y.date ? 1 : -1;
+      return (y.when || 0) - (x.when || 0);
+    });
+    groups.push({type:t, arr:arr});
+  });
+  undated.sort(function(a,b){ return (b.when || 0) - (a.when || 0); });
+  return {groups:groups, undated:undated};
+}
+// 这一年点亮了几个月
+function monthSpan(items){
+  var set = {};
+  (items || []).forEach(function(it){ if(it.date) set[it.date.slice(0,7)] = 1; });
+  return Object.keys(set).length;
 }
 function fmtMD(d){ if(!d) return '待补'; var p = d.split('-'); return p[1] + '.' + p[2]; }
 
@@ -599,20 +669,17 @@ function renderList(){
     return;
   }
   var g = groupItems(items);
-  var order = [];
-  for(var i = 0; i < 12; i++) order.push(i);
-  if(sortDir === 'desc') order.reverse();
 
   var idx = 0, html = '';
-  order.forEach(function(mi){
-    var arr = g.months[mi]; if(!arr.length) return;
-    if(sortDir === 'desc') arr = arr.slice().reverse();
-    html += '<div class="mgroup"><div class="mgroup-head"><span class="mno">' + pad2(mi + 1) + '</span><h3>' + MONTHS[mi] + '</h3><span class="mcount">' + arr.length + ' 件</span></div>';
+  g.groups.forEach(function(grp, gi){
+    var arr = grp.arr;
+    if(sortDir === 'asc') arr = arr.slice().reverse();
+    html += '<div class="mgroup"><div class="mgroup-head"><span class="mno">' + pad2(gi + 1) + '</span><h3>' + esc(grp.type) + '</h3><span class="mcount">' + arr.length + ' 件</span></div>';
     arr.forEach(function(it){ idx++; html += rowHTML(it, idx); });
     html += '</div>';
   });
   if(g.undated.length){
-    html += '<div class="mgroup"><div class="mgroup-head"><span class="mno">··</span><h3>日期待补</h3><span class="mcount">' + g.undated.length + ' 件 · 补上日期后会自动归入月份</span></div>';
+    html += '<div class="mgroup"><div class="mgroup-head"><span class="mno">··</span><h3>日期待补</h3><span class="mcount">' + g.undated.length + ' 件 · 补上日期自动归位</span></div>';
     g.undated.forEach(function(it){ idx++; html += rowHTML(it, idx); });
     html += '</div>';
   }
@@ -622,6 +689,49 @@ function renderList(){
 /* =========================================================
    成册预览渲染
 ========================================================= */
+// 单件作品卡片：有封面 → 大图版；无封面 → 像「岁月目录」链接卡那样的方形编号块 + 右侧文字
+function workCardHtml(it, n){
+  var no = pad2(n);
+  var type = esc(it.type || '其他');
+  var date = fmtMD(it.date);
+  var url = (it.url || '').trim();
+  var host = url ? hostOf(url) : '';
+  var title = esc(it.title || '未命名');
+  var desc = it.desc ? esc(it.desc) : '';
+
+  if(it.cover){
+    return '<article class="work work--cover" id="wk-' + it.id + '">' +
+      '<div class="w-cover"><img src="' + esc(it.cover) + '" alt="' + title + '" loading="lazy" referrerpolicy="no-referrer"></div>' +
+      '<div class="w-meta"><span class="w-no">' + no + '</span><span>' + date + '</span><span class="w-type">' + type + '</span></div>' +
+      '<h3 class="w-title">' + title + '</h3>' +
+      (desc ? '<p class="w-desc">' + desc + '</p>' : '') +
+      (url ? '<a class="w-link" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(host) + ' ↗</a>' : '') +
+      '</article>';
+  }
+
+  var tile = '<span class="link-tile" aria-hidden="true">' +
+    '<span class="link-tile__no">' + no + '</span>' +
+    (url
+      ? '<svg class="link-tile__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"></path></svg>'
+      : '<span class="link-tile__glyph">' + esc((it.type || '作').slice(0, 1)) + '</span>') +
+    '</span>';
+  var info = '<span class="link-info">' +
+    '<span class="link-top"><span class="w-type">' + type + '</span>' +
+      '<span class="link-top__meta">' +
+        (host ? '<span class="link-domain">' + esc(host) + '</span>' : '') +
+        '<span class="link-date">' + date + '</span>' +
+      '</span>' +
+    '</span>' +
+    '<h3 class="link-title">' + title + '</h3>' +
+    (desc ? '<p class="link-desc">' + desc + '</p>' : '') +
+    '</span>';
+
+  var body = url
+    ? '<a class="link-body" href="' + esc(url) + '" target="_blank" rel="noopener" aria-label="打开链接：' + title + '">' + tile + info + '</a>'
+    : '<div class="link-body">' + tile + info + '</div>';
+  return '<article class="work work--plain" id="wk-' + it.id + '">' + body + '</article>';
+}
+
 function renderBook(){
   var root = $('#book-root'); if(!root) return;
   var year = state.meta.year || 2026;
@@ -630,55 +740,47 @@ function renderBook(){
   var total = items.length;
 
   var h = '<header class="cover">' +
-    '<div class="cover-kicker">A YEAR IN PAGES · ' + year + '</div>';
+    '<div class="cover-kicker">A YEAR IN PAGES · ' + year + '</div>' +
+    '<h1 class="cover-title"><span class="heart">♡</span><span class="yt">' + year + '</span><span class="ct">年末总结</span></h1>';
 
   if(!total){
-    h += '<p class="cover-intro">这里还空着。<br>去收录台，把这一年的作品贴进来吧。</p>' +
-      '<div style="margin-top:34px"><button class="btn primary" data-tab="workbench" type="button">去收录台 →</button></div></header>';
+    h += '<p class="cover-intro">这里还空着。<br>点右下角的「＋」，把这一年的作品收进来吧。</p>' +
+      '<div style="margin-top:30px"><button class="btn primary" data-tab="workbench" type="button">＋ 开始收录 →</button></div></header>';
     root.innerHTML = h;
     return;
   }
 
-  var monthList = [];
-  g.months.forEach(function(arr, i){ if(arr.length) monthList.push({i:i, arr:arr}); });
-  var typeMap = {};
-  items.forEach(function(it){ var t = it.type || '其他'; typeMap[t] = (typeMap[t] || 0) + 1; });
-  var typeKeys = Object.keys(typeMap);
+  var groups = g.groups;
+  var monthsOn = monthSpan(items);
 
   if(state.meta.intro) h += '<p class="cover-intro">' + esc(state.meta.intro) + '</p>';
   if(state.meta.owner) h += '<div class="cover-sign">—— ' + esc(state.meta.owner) + '</div>';
-  h += '<div class="cover-statline">共 ' + total + ' 件 · 跨越 ' + monthList.length + ' 个月 · ' + typeKeys.length + ' 种类型</div>' +
-       '<div class="cover-hint">向下滚动 · 逐月翻阅</div></header>';
+  h += '<div class="cover-statline">共 ' + total + ' 件 · ' + groups.length + ' 种类型 · 跨越 ' + monthsOn + ' 个月</div>' +
+       '<div class="cover-hint">向下滚动 · 按类型翻阅</div></header>';
 
   h += '<section class="stats">' +
     '<div class="stat"><b>' + total + '</b><span>件作品</span></div>' +
-    '<div class="stat"><b>' + monthList.length + '</b><span>个月被点亮</span></div>' +
-    '<div class="stat"><b>' + typeKeys.length + '</b><span>种类型</span></div>' +
+    '<div class="stat"><b>' + groups.length + '</b><span>种类型</span></div>' +
+    '<div class="stat"><b>' + monthsOn + '</b><span>个月被点亮</span></div>' +
   '</section>';
 
   var maxCount = 1;
-  g.months.forEach(function(a){ if(a.length > maxCount) maxCount = a.length; });
-  h += '<div class="months-map">';
-  for(var mi = 0; mi < 12; mi++){
-    var c = g.months[mi].length;
-    var bh = c ? Math.max(8, Math.round(c / maxCount * 76)) : 3;
-    h += '<button class="mbar' + (c ? '' : ' dim') + '" data-jump="' + mi + '" type="button" title="' + MONTHS[mi] + ' · ' + c + ' 件"><i style="height:' + bh + 'px"></i><span>' + pad2(mi + 1) + '</span></button>';
-  }
+  groups.forEach(function(grp){ if(grp.arr.length > maxCount) maxCount = grp.arr.length; });
+  h += '<div class="months-map" style="grid-template-columns:repeat(' + groups.length + ',1fr)">';
+  groups.forEach(function(grp, gi){
+    var c = grp.arr.length;
+    var bh = Math.max(8, Math.round(c / maxCount * 76));
+    h += '<button class="mbar" data-jump="t' + gi + '" type="button" title="' + esc(grp.type) + ' · ' + c + ' 件"><i style="height:' + bh + 'px"></i><span>' + esc(grp.type) + '</span></button>';
+  });
   h += '</div>';
 
   var n = 0;
-  monthList.forEach(function(m){
-    h += '<section class="chapter" id="ch-' + m.i + '">' +
-      '<div class="ch-head"><span class="ch-no">' + pad2(m.i + 1) + '</span><h2 class="ch-name">' + MONTHS[m.i] + '</h2><span class="ch-count">' + m.arr.length + ' 件</span></div>';
-    m.arr.forEach(function(it){
+  groups.forEach(function(grp, gi){
+    h += '<section class="chapter" id="ch-t' + gi + '">' +
+      '<div class="ch-head"><span class="ch-no">' + pad2(gi + 1) + '</span><h2 class="ch-name">' + esc(grp.type) + (TYPE_EN[grp.type] ? '<span class="ch-en">' + TYPE_EN[grp.type] + '</span>' : '') + '</h2><span class="ch-count">' + grp.arr.length + ' 件</span></div>';
+    grp.arr.forEach(function(it){
       n++;
-      h += '<article class="work" id="wk-' + it.id + '">';
-      if(it.cover) h += '<div class="w-cover"><img src="' + esc(it.cover) + '" alt="' + esc(it.title) + '" loading="lazy"></div>';
-      h += '<div class="w-meta"><span class="w-no">' + pad2(n) + '</span><span>' + fmtMD(it.date) + '</span><span class="w-type">' + esc(it.type || '其他') + '</span></div>' +
-        '<h3 class="w-title">' + esc(it.title) + '</h3>' +
-        (it.desc ? '<p class="w-desc">' + esc(it.desc) + '</p>' : '') +
-        (it.url ? '<a class="w-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(hostOf(it.url)) + ' ↗</a>' : '') +
-        '</article>';
+      h += workCardHtml(it, n);
     });
     h += '</section>';
   });
@@ -687,13 +789,7 @@ function renderBook(){
     h += '<section class="chapter" id="ch-undated"><div class="ch-head"><span class="ch-no">··</span><h2 class="ch-name">日期待补</h2><span class="ch-count">' + g.undated.length + ' 件</span></div>';
     g.undated.forEach(function(it){
       n++;
-      h += '<article class="work" id="wk-' + it.id + '">';
-      if(it.cover) h += '<div class="w-cover"><img src="' + esc(it.cover) + '" alt="' + esc(it.title) + '" loading="lazy"></div>';
-      h += '<div class="w-meta"><span class="w-no">' + pad2(n) + '</span><span>日期待补</span><span class="w-type">' + esc(it.type || '其他') + '</span></div>' +
-        '<h3 class="w-title">' + esc(it.title) + '</h3>' +
-        (it.desc ? '<p class="w-desc">' + esc(it.desc) + '</p>' : '') +
-        (it.url ? '<a class="w-link" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(hostOf(it.url)) + ' ↗</a>' : '') +
-        '</article>';
+      h += workCardHtml(it, n);
     });
     h += '</section>';
   }
@@ -722,15 +818,29 @@ function renderThemeDots(){
     root.appendChild(b);
   });
 }
+function closePlusMenu(){
+  var box = $('#side-tools'); if(!box) return;
+  box.classList.remove('open');
+  var b = $('#btn-plus'); if(b) b.setAttribute('aria-expanded', 'false');
+}
 function setView(v){
-  document.body.dataset.view = v;
-  $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.tab === v); });
-  window.scrollTo(0, 0);
-  if(v === 'book') renderBook();
-  if(v === 'workbench') renderList();
+  var sheet = $('#view-workbench'); if(!sheet) return;
+  closePlusMenu();
+  if(v === 'workbench'){
+    sheet.classList.add('open');
+    document.body.classList.add('sheet-open');
+    sheet.scrollTop = 0;
+    renderList();
+  } else {
+    sheet.classList.remove('open');
+    document.body.classList.remove('sheet-open');
+  }
 }
 function updateBrand(){
-  document.title = '♡';
+  var year = state.meta.year || 2026;
+  document.title = '♡ ' + year + ' 年末总结';
+  var bn = $('#brand-name');
+  if(bn) bn.textContent = year + ' 年末总结';
 }
 
 /* =========================================================
@@ -900,7 +1010,7 @@ function bulkImport(){
     status.textContent = '已收录 ' + list.length + ' 件' + (withCover ? '，其中 ' + withCover + ' 件识别到封面' : '');
     ta.value = '';
     bulkRunning = false;
-    toast('已收录 ' + list.length + ' 件作品，可切到「成册预览」看看');
+    toast('已收录 ' + list.length + ' 件作品，点右上角「完成」回册子看看');
   });
 }
 
@@ -1029,38 +1139,38 @@ function buildPosterCanvas(){
   y += 58;
 
   // 统计行
-  var monthList = [];
-  g.months.forEach(function(arr, i){ if(arr.length) monthList.push({i:i, arr:arr}); });
-  var typeMap = {};
-  items.forEach(function(it){ var t = it.type || '其他'; typeMap[t] = (typeMap[t] || 0) + 1; });
+  var groups = g.groups;
   ctx.fillStyle = pal.accent; ctx.font = F(600, 28, 'serif');
-  ctx.fillText('共 ' + items.length + ' 件 · 跨越 ' + monthList.length + ' 个月 · ' + Object.keys(typeMap).length + ' 种类型', MX, y);
+  ctx.fillText('共 ' + items.length + ' 件 · ' + groups.length + ' 种类型 · 跨越 ' + monthSpan(items) + ' 个月', MX, y);
   y += 46;
 
-  // 12 个月柱状
+  // 类型柱状
   var maxCount = 1;
-  g.months.forEach(function(a){ if(a.length > maxCount) maxCount = a.length; });
-  var barAreaX = MX, barW = 46, barGap = (innerW - barW * 12) / 11, barBase = y + 118;
-  for(var mi = 0; mi < 12; mi++){
-    var c = g.months[mi].length;
-    var bh = c ? Math.max(10, Math.round(c / maxCount * 84)) : 4;
-    var bx = barAreaX + mi * (barW + barGap);
+  groups.forEach(function(grp){ if(grp.arr.length > maxCount) maxCount = grp.arr.length; });
+  var gn = groups.length;
+  var barW = Math.min(84, Math.floor((innerW - (gn - 1) * 16) / gn));
+  var barGap = gn > 1 ? (innerW - barW * gn) / (gn - 1) : 0;
+  var barAreaX = MX, barBase = y + 118;
+  for(var gi = 0; gi < gn; gi++){
+    var c = groups[gi].arr.length;
+    var bh = Math.max(10, Math.round(c / maxCount * 84));
+    var bx = barAreaX + gi * (barW + barGap);
     ctx.save();
-    ctx.globalAlpha = c ? 0.9 : 0.18;
+    ctx.globalAlpha = 0.9;
     ctx.fillStyle = pal.accent;
     roundRect(ctx, bx, barBase - bh, barW, bh, 4); ctx.fill();
     ctx.restore();
-    ctx.fillStyle = pal.sub; ctx.font = F(500, 21, 'latin'); ctx.textAlign = 'center';
-    ctx.fillText(pad2(mi + 1), bx + barW / 2, barBase + 30);
+    ctx.fillStyle = pal.sub; ctx.font = F(500, 23, 'serif'); ctx.textAlign = 'center';
+    ctx.fillText(groups[gi].type, bx + barW / 2, barBase + 32);
     ctx.textAlign = 'left';
   }
-  y = barBase + 78;
+  y = barBase + 80;
 
   // 分隔线
   ctx.fillStyle = pal.line; ctx.fillRect(MX, y, innerW, 2);
   y += 84;
 
-  // 逐月内容
+  // 按类型内容
   var n = 0;
   function drawWork(it){
     n++;
@@ -1083,7 +1193,7 @@ function buildPosterCanvas(){
     ctx.fillText(noText, MX, y + 22);
     var nw = ctx.measureText(noText).width;
     ctx.fillStyle = pal.sub; ctx.font = F(500, 24, 'sans');
-    ctx.fillText('  ' + (it.date ? fmtMD(it.date) : '待补') + '  ·  ' + (it.type || '其他'), MX + nw, y + 22);
+    ctx.fillText('  ' + (it.date ? fmtMD(it.date) : '待补'), MX + nw, y + 22);
     y += 46;
 
     // 标题
@@ -1106,21 +1216,29 @@ function buildPosterCanvas(){
     y += 54;
   }
 
-  monthList.forEach(function(m){
+  groups.forEach(function(grp, gi){
     // 章头
     y += 30;
+    var noStr = pad2(gi + 1);
     ctx.fillStyle = pal.accent; ctx.font = F(600, 92, 'latin');
-    ctx.fillText(pad2(m.i + 1), MX, y + 84);
-    var nw2 = ctx.measureText(pad2(m.i + 1)).width;
+    ctx.fillText(noStr, MX, y + 84);
+    var nw2 = ctx.measureText(noStr).width;
     ctx.fillStyle = pal.ink; ctx.font = F(900, 56, 'serif');
-    ctx.fillText(MONTHS[m.i], MX + nw2 + 26, y + 78);
+    ctx.fillText(grp.type, MX + nw2 + 26, y + 78);
+    var nameW = ctx.measureText(grp.type).width;
+    if(TYPE_EN[grp.type]){
+      ctx.fillStyle = pal.sub;
+      ctx.font = 'italic 500 30px "Cormorant Garamond", "Noto Serif SC", Georgia, serif';
+      ctx.fillText(TYPE_EN[grp.type], MX + nw2 + 26 + nameW + 22, y + 76);
+      ctx.font = F(900, 56, 'serif');
+    }
     ctx.fillStyle = pal.sub; ctx.font = F(500, 24, 'sans'); ctx.textAlign = 'right';
-    ctx.fillText(m.arr.length + ' 件', W - MX, y + 74);
+    ctx.fillText(grp.arr.length + ' 件', W - MX, y + 74);
     ctx.textAlign = 'left';
     y += 114;
     ctx.fillStyle = pal.ink; ctx.fillRect(MX, y, innerW, 2);
     y += 52;
-    m.arr.forEach(drawWork);
+    grp.arr.forEach(drawWork);
     y += 26;
   });
 
@@ -1167,15 +1285,11 @@ function makeTimeline(){
   var year = state.meta.year || 2026;
   var W = 1080, H = 1920;
   var g = groupItems(state.items);
-  var chapters = [];
-  g.months.forEach(function(arr, i){ if(arr.length) chapters.push({i:i, arr:arr}); });
-  if(g.undated.length) chapters.push({i:-1, arr:g.undated});
+  var groups = g.groups;
+  var chapters = groups.map(function(gr){ return {type: gr.type, arr: gr.arr, und: false}; });
+  if(g.undated.length) chapters.push({type: '日期待补', arr: g.undated, und: true});
   var total = state.items.length;
-
-  var typeMap = {};
-  state.items.forEach(function(it){ var t = it.type || '其他'; typeMap[t] = (typeMap[t] || 0) + 1; });
-  var typeKeys = Object.keys(typeMap).sort(function(a,b){ return typeMap[b] - typeMap[a]; });
-  var monthCount = chapters.filter(function(c){ return c.i >= 0; }).length;
+  var monthCount = monthSpan(state.items);
 
   var T_COVER = 4.0, T_STATS = 2.4, T_CH = 2.3, T_END = 4.0;
   var tStats = T_COVER;
@@ -1259,30 +1373,34 @@ function makeTimeline(){
     ctx.fillText('件作品', W / 2, 800);
     ctx.restore();
 
-    // 月份柱状
-    var gx = 96, gap = 12, bw = (W - gx * 2 - gap * 11) / 12, base = 1330, maxH = 330;
+    // 类型柱状
+    var gn = groups.length;
+    var gap = gn > 1 ? 18 : 0, bw = Math.min(120, (W - 192 - gap * (gn - 1)) / gn);
+    var totalW = bw * gn + gap * (gn - 1), startX = (W - totalW) / 2;
+    var base = 1330, maxH = 330;
     var maxCount = 1;
-    g.months.forEach(function(a){ if(a.length > maxCount) maxCount = a.length; });
-    for(var i = 0; i < 12; i++){
-      var c = g.months[i].length;
+    groups.forEach(function(grp){ if(grp.arr.length > maxCount) maxCount = grp.arr.length; });
+    for(var i = 0; i < gn; i++){
+      var c = groups[i].arr.length;
       var pb = easeOutCubic(seg(t, 0.55 + i * 0.045, 0.5));
-      var bh = (c ? Math.max(14, c / maxCount * maxH) : 6) * pb;
-      var bx = gx + i * (bw + gap);
+      var bh = Math.max(14, c / maxCount * maxH) * pb;
+      var bx = startX + i * (bw + gap);
       ctx.save();
-      ctx.globalAlpha = c ? 0.9 : 0.2;
+      ctx.globalAlpha = 0.9;
       ctx.fillStyle = pal.accent;
       roundRect(ctx, bx, base - bh, bw, bh, 5); ctx.fill();
       ctx.restore();
-      ctx.fillStyle = pal.sub; ctx.font = F(500, 22, 'latin'); ctx.textAlign = 'center';
-      ctx.fillText(pad2(i + 1), bx + bw / 2, base + 32);
+      ctx.fillStyle = pal.sub; ctx.font = F(500, 30, 'serif'); ctx.textAlign = 'center';
+      ctx.fillText(groups[i].type, bx + bw / 2, base + 38);
+      ctx.fillStyle = pal.ink; ctx.font = F(600, 26, 'latin');
+      ctx.fillText(String(c), bx + bw / 2, base + 78);
     }
 
-    // 类型
+    // 底部统计
     var p3 = easeOutCubic(seg(t, 1.35, 0.7));
     ctx.save(); ctx.globalAlpha = p3; ctx.fillStyle = pal.sub;
     ctx.font = F(500, 32, 'serif');
-    var typeStr = typeKeys.slice(0, 4).map(function(k){ return k + ' ' + typeMap[k]; }).join('  ·  ');
-    ctx.fillText(typeStr, W / 2, 1500);
+    ctx.fillText('共 ' + groups.length + ' 种类型 · 跨越 ' + monthCount + ' 个月', W / 2, 1520);
     ctx.restore();
   }
 
@@ -1303,12 +1421,19 @@ function makeTimeline(){
     ctx.translate(-60 * (1 - p), 0);
     ctx.globalAlpha = fade * p;
     ctx.fillStyle = pal.accent;
-    if(ch.i >= 0){
+    if(!ch.und){
+      var noStr2 = pad2(chapters.indexOf(ch) + 1);
       ctx.font = F(600, 150, 'latin');
-      ctx.fillText(pad2(ch.i + 1), 100, 470);
-      var nw = ctx.measureText(pad2(ch.i + 1)).width;
+      ctx.fillText(noStr2, 100, 470);
+      var nw = ctx.measureText(noStr2).width;
       ctx.fillStyle = pal.ink; ctx.font = F(900, 84, 'serif');
-      ctx.fillText(MONTHS[ch.i], 100 + nw + 30, 440);
+      ctx.fillText(ch.type, 100 + nw + 30, 440);
+      var tw = ctx.measureText(ch.type).width;
+      if(TYPE_EN[ch.type]){
+        ctx.fillStyle = pal.sub;
+        ctx.font = 'italic 500 40px "Cormorant Garamond", "Noto Serif SC", Georgia, serif';
+        ctx.fillText(TYPE_EN[ch.type], 100 + nw + 30 + tw + 26, 436);
+      }
     } else {
       ctx.font = F(600, 130, 'latin');
       ctx.fillText('··', 100, 470);
@@ -1343,7 +1468,7 @@ function makeTimeline(){
       ctx.fillStyle = pal.accent; ctx.font = F(600, 30, 'latin');
       ctx.fillText(pad2(k + 1), 100, y0);
       ctx.fillStyle = pal.sub; ctx.font = F(500, 26, 'sans');
-      ctx.fillText((it.date ? fmtMD(it.date) : '待补') + '  ·  ' + (it.type || '其他'), 162, y0);
+      ctx.fillText((it.date ? fmtMD(it.date) : '待补'), 162, y0);
 
       // 标题
       ctx.fillStyle = pal.ink; ctx.font = F(700, 54, 'serif');
@@ -1445,8 +1570,8 @@ function exportLongImage(){
       var body = $('#ex-body'); if(!body) return;
       if(!blob){ body.innerHTML = '<div class="ex-err">生成失败（图片可能跨域受限）</div>'; return; }
       var url = URL.createObjectURL(blob);
-      body.innerHTML = '<img class="ex-img" src="' + url + '" alt="不完全收录 长图">';
-      var dl = $('#ex-download'); dl.href = url; dl.download = (state.meta.year || 2026) + '_不完全收录_长图.png'; dl.style.display = '';
+      body.innerHTML = '<img class="ex-img" src="' + url + '" alt="年末总结 长图">';
+      var dl = $('#ex-download'); dl.href = url; dl.download = (state.meta.year || 2026) + '_年末总结_长图.png'; dl.style.display = '';
       toast('长图已生成，点「保存到本地」');
     }, 'image/png');
   });
@@ -1510,7 +1635,7 @@ function exportVideo(){
         var ext = mime.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
         var b = $('#ex-body'); if(!b) return;
         b.innerHTML = '<video class="ex-video" src="' + url + '" controls autoplay loop playsinline></video>';
-        var dl = $('#ex-download'); dl.href = url; dl.download = (state.meta.year || 2026) + '_不完全收录_视频.' + ext; dl.style.display = '';
+        var dl = $('#ex-download'); dl.href = url; dl.download = (state.meta.year || 2026) + '_年末总结_视频.' + ext; dl.style.display = '';
         toast('视频已生成，点「保存到本地」');
       });
     }
@@ -1526,7 +1651,7 @@ function exportJSON(){
   var blob = new Blob([data], {type:'application/json'});
   var url = URL.createObjectURL(blob);
   var a = document.createElement('a');
-  a.href = url; a.download = (state.meta.year || 2026) + '_不完全收录_备份.json';
+  a.href = url; a.download = (state.meta.year || 2026) + '_年末总结_备份.json';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   toast('备份已下载');
@@ -1536,12 +1661,39 @@ function exportJSON(){
    事件绑定
 ========================================================= */
 function bindEvents(){
-  // 视图切换（tab + 任意 [data-tab]）
+  // 「＋」悬浮按钮：展开「添加一件作品 / 收录台」
+  var plusBtn = $('#btn-plus');
+  if(plusBtn) plusBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var box = $('#side-tools');
+    var open = box.classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 轻点空白处收起「＋」菜单
   document.addEventListener('click', function(e){
+    var box = $('#side-tools');
+    if(box && box.classList.contains('open') && !(e.target.closest && e.target.closest('#side-tools'))) closePlusMenu();
+  });
+
+  // Esc：依次关掉「＋」菜单 / 弹窗 / 收录台
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape' && e.key !== 'Esc') return;
+    var box = $('#side-tools');
+    if(box && box.classList.contains('open')){ closePlusMenu(); return; }
+    if($('#modal-root').innerHTML){ closeModal(); return; }
+    var sheet = $('#view-workbench');
+    if(sheet && sheet.classList.contains('open')) setView('book');
+  });
+
+  // 视图切换（收录台浮层 / 任意 [data-tab]）
+  document.addEventListener('click', function(e){
+    var addOne = e.target.closest ? e.target.closest('[data-add-one]') : null;
+    if(addOne){ closePlusMenu(); openEditModal(null); return; }
     var tb = e.target.closest ? e.target.closest('[data-tab]') : null;
     if(tb){ setView(tb.dataset.tab); return; }
     var ex = e.target.closest ? e.target.closest('[data-export]') : null;
-    if(ex){
+    if(ex){ closePlusMenu();
       if(ex.dataset.export === 'image') exportLongImage();
       if(ex.dataset.export === 'video') exportVideo();
       return;
